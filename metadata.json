@@ -1,0 +1,6 @@
+{
+  "name": "Centro Espírita Ogum Naruê",
+  "description": "Site Oficial e Sistema Administrativo completo do Centro Espírita Ogum Naruê, com controle de membros, agenda, avisos, galeria, financeiro, documentos e biblioteca.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
