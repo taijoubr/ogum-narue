@@ -440,38 +440,6 @@ export default function Login({ users, onLoginSuccess, onBackToSite, onRegisterM
                 Não possui cadastro? Solicitar Ingresso de Médium
               </button>
             </div>
-
-            <div className="border-t border-white/10 pt-4 mt-2">
-              <div className="flex justify-between items-center mb-2">
-                <h4 className="text-[10px] text-gray-400 uppercase tracking-widest font-bold">
-                  Clique para Autopreencher (Contas de Teste)
-                </h4>
-                <span className="text-[8px] bg-brand-medium/20 text-brand-medium px-1.5 py-0.5 rounded font-bold uppercase">PREVIEW</span>
-              </div>
-              <div className="bg-white/5 p-2 rounded-lg border border-white/5 text-[10px] text-gray-300 flex flex-col gap-1 font-mono">
-                {users.map(u => {
-                  const correctPassword = u.password || '123456';
-                  return (
-                    <button
-                      key={u.id}
-                      type="button"
-                      onClick={() => handleQuickFill(u.login || u.name, correctPassword)}
-                      className="text-left w-full hover:bg-white/10 p-1.5 rounded transition-all cursor-pointer flex justify-between items-center group border border-transparent hover:border-white/10"
-                    >
-                      <div>
-                        <span className="text-brand-medium font-bold group-hover:text-white transition-colors">
-                          {u.role.split(' ')[0]}:
-                        </span>{' '}
-                        <span className="text-white font-medium">{u.login || u.name}</span>
-                      </div>
-                      <div className="text-gray-400 group-hover:text-brand-medium transition-colors">
-                        Senha: <span className="font-bold text-gray-200">{correctPassword}</span>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
           </form>
         ) : (
           <form onSubmit={handleRecoverySubmit} className="flex flex-col gap-5">
