@@ -59,14 +59,6 @@ export default function Home({
         </div>
 
         <div className="relative z-10 max-w-5xl mx-auto px-4 py-16 text-center flex flex-col items-center">
-          <div className="inline-flex items-center justify-center h-28 w-28 rounded-full bg-white/10 backdrop-blur-md p-1 border-2 border-brand-medium shadow-2xl mb-6">
-            <img 
-              src={configs.logoUrl} 
-              alt="Logo Oficial" 
-              className="w-full h-full object-cover rounded-full"
-            />
-          </div>
-
           <p className="text-brand-medium text-xs sm:text-sm font-semibold tracking-widest uppercase mb-4">
             🛡️ Patacori Ogum! Ogunhê, Meu Pai! 🛡️
           </p>
