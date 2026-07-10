@@ -369,8 +369,10 @@ export default function AdminPanel({
     <div className="min-h-screen bg-gray-50 flex font-sans">
       
       {/* 1. Sidebar Navigation (Left - Desktop) */}
-      <aside className={`bg-brand-dark text-white w-64 border-r border-brand-medium/20 flex-col shrink-0 sticky top-0 h-screen justify-between z-30 flex transition-transform duration-300 md:translate-x-0 ${
-        sidebarOpen ? 'translate-x-0 absolute inset-y-0 left-0' : '-translate-x-full hidden md:flex'
+      <aside className={`bg-brand-dark text-white w-64 border-r border-brand-medium/20 flex-col shrink-0 sticky top-0 h-screen justify-between z-30 transition-transform duration-300 ${
+        sidebarOpen 
+          ? 'translate-x-0 absolute inset-y-0 left-0 z-30 flex' 
+          : 'max-md:hidden md:flex md:translate-x-0'
       }`}>
         <div>
           {/* Sidebar Header */}
