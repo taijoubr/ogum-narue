@@ -1,0 +1,86 @@
+{
+  "entities": {
+    "HouseConfig": {
+      "title": "HouseConfig",
+      "description": "Configuration settings for Centro Espírita Ogum Naruê",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the spiritual house"
+        },
+        "socialWhatsapp": {
+          "type": "string",
+          "description": "WhatsApp contact link or number"
+        },
+        "socialInstagram": {
+          "type": "string",
+          "description": "Instagram link or handle"
+        },
+        "socialFacebook": {
+          "type": "string",
+          "description": "Facebook link or handle"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Phone number"
+        },
+        "addressStreet": {
+          "type": "string",
+          "description": "Street name"
+        },
+        "addressNumber": {
+          "type": "string",
+          "description": "Address number"
+        },
+        "addressNeighborhood": {
+          "type": "string",
+          "description": "Neighborhood"
+        },
+        "addressCity": {
+          "type": "string",
+          "description": "City"
+        },
+        "addressState": {
+          "type": "string",
+          "description": "State"
+        },
+        "addressCep": {
+          "type": "string",
+          "description": "CEP postal code"
+        },
+        "googleMapsUrl": {
+          "type": "string",
+          "description": "Google Maps embed iframe URL"
+        },
+        "workHours": {
+          "type": "string",
+          "description": "House opening and work hours"
+        },
+        "logoUrl": {
+          "type": "string",
+          "description": "URL or DataURL of the official logo"
+        },
+        "bannerUrl": {
+          "type": "string",
+          "description": "URL or DataURL of the main banner"
+        },
+        "historyText": {
+          "type": "string",
+          "description": "Historical text or about section"
+        }
+      },
+      "required": [
+        "name",
+        "logoUrl",
+        "bannerUrl"
+      ]
+    }
+  },
+  "firestore": {
+    "/configs/{configId}": {
+      "schema": "HouseConfig",
+      "description": "Collection containing the global configuration settings document"
+    }
+  }
+}

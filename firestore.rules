@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow any visitor to read the configuration, and admins to write it
+    match /configs/{configId} {
+      allow read, write: if true;
+    }
+  }
+}

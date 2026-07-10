@@ -35,12 +35,31 @@ import PublicSite from './components/PublicSite';
 import Login from './components/admin/Login';
 import AdminPanel from './components/AdminPanel';
 
+import { db, handleFirestoreError, OperationType } from './firebase';
+import { doc, onSnapshot, setDoc } from 'firebase/firestore';
+
 export default function App() {
   // 1. Centralized LocalStorage State Synchronization
   const [configs, setConfigs] = useState<HouseConfig>(() => {
     const saved = localStorage.getItem('on_configs');
     return saved ? JSON.parse(saved) : INITIAL_CONFIG;
   });
+
+  // Sync configs with Firestore in real-time
+  useEffect(() => {
+    const docRef = doc(db, 'configs', 'current');
+    const unsubscribe = onSnapshot(docRef, (docSnap) => {
+      if (docSnap.exists()) {
+        setConfigs(docSnap.data() as HouseConfig);
+      } else {
+        // Initialize document with current configs if it doesn't exist
+        setDoc(docRef, configs).catch(err => handleFirestoreError(err, OperationType.WRITE, 'configs/current'));
+      }
+    }, (error) => {
+      handleFirestoreError(error, OperationType.GET, 'configs/current');
+    });
+    return () => unsubscribe();
+  }, []);
 
   const [members, setMembers] = useState<Member[]>(() => {
     const saved = localStorage.getItem('on_members');
@@ -354,7 +373,15 @@ export default function App() {
   };
 
   // Configurations
-  const handleSaveConfigs = (newConfigs: HouseConfig) => setConfigs(newConfigs);
+  const handleSaveConfigs = async (newConfigs: HouseConfig) => {
+    setConfigs(newConfigs);
+    try {
+      const docRef = doc(db, 'configs', 'current');
+      await setDoc(docRef, newConfigs);
+    } catch (error) {
+      handleFirestoreError(error, OperationType.WRITE, 'configs/current');
+    }
+  };
 
   // Authentication Handlers
   const handleLoginSuccess = (user: UserProfile) => {

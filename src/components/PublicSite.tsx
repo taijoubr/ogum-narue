@@ -80,19 +80,8 @@ export default function PublicSite({
   return (
     <div id="site-root" className="min-h-screen bg-gray-50 text-gray-800 font-sans flex flex-col selection:bg-brand-medium selection:text-white">
       
-      {/* Floating Quick Action Bar */}
-      <div className="bg-brand-dark text-white py-2 px-4 sticky top-0 z-50 flex justify-between items-center text-xs shadow-md border-b border-brand-medium/20">
-        <div className="flex items-center gap-4">
-          <span className="hidden sm:inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            Centro Ativo & Aberto
-          </span>
-          <span className="text-gray-300">Giras de Caridade Espiritual</span>
-        </div>
-      </div>
-
       {/* Main Header & Navbar */}
-      <header className="bg-white/95 backdrop-blur-md shadow-sm sticky top-[33px] z-40 border-b border-gray-100">
+      <header className="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-40 border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex justify-between items-center">
           
           {/* Logo container */}
